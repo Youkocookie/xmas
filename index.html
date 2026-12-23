@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台中聖誕 4 天 3 夜｜12/24–12/27</title>
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            iceBg: '#E6F4FA',
+            iceSoft: '#F5FBFE',
+            iceBorder: '#C9E3F2',
+            iceBlue: '#2B7DA3',
+            iceSky: '#77BFDF',
+            iceMist: '#E3F3FA',
+            pine: '#2D6A4F',
+            pineMid: '#40916C',
+            pineDark: '#1B4332',
+            pineMist: '#E8F5EE',
+            berry: '#D64545',
+            berryMist: '#FDECEC',
+            starGold: '#EAB308',
+            ink: '#1E3340',
+            muted: '#536D7E',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background: linear-gradient(180deg, #E6F4FA 0%, #F5FBFE 45%, #DCEFF8 100%);
+      color: #1E3340;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* 隱藏橫向捲軸但保留滑動 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 柔和冷調冰雪卡片陰影 */
+    .frost-shadow {
+      box-shadow: 0 6px 24px -4px rgba(43, 125, 163, 0.12), 0 2px 6px rgba(27, 67, 50, 0.04);
+    }
+
+    /* 飄雪背景容器 */
+    #snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 9999px;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+      animation-name: snowfall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes snowfall {
+      0% {
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.9;
+      }
+      90% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translate3d(var(--drift, 24px), 105vh, 0) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* 聖誕彩燈微微閃爍 */
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; filter: brightness(1.05); }
+      50% { opacity: 0.6; filter: brightness(0.9); }
+    }
+    .bulb-twinkle {
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+    .bulb-delay-1 { animation-delay: 0.6s; }
+    .bulb-delay-2 { animation-delay: 1.2s; }
+    .bulb-delay-3 { animation-delay: 1.9s; }
+
+    /* 尊重系統減少動態偏好 */
+    @media (prefers-reduced-motion: reduce) {
+      .snowflake,
+      .bulb-twinkle {
+        animation: none !important;
+      }
+      #snow-layer {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-iceSky/30 selection:text-pineDark relative">
+
+  <!-- 背景飄雪層（不遮擋點擊操作） -->
+  <div id="snow-layer" aria-hidden="true"></div>
+
+  <!-- 頂部 Hero 橫幅（淺藍冬日天空 + 彩燈 + 雪人 + 綠色聖誕樹） -->
+  <header class="relative z-10 overflow-hidden bg-gradient-to-b from-[#CBE8F6] via-[#E1F2FA] to-[#F5FBFE] border-b border-iceBorder">
+    <!-- 頂部彎曲聖誕彩燈串 SVG -->
+    <svg class="w-full h-11 sm:h-14 block pointer-events-none select-none" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-10,12 Q150,55 300,18 T600,20 T900,18 T1210,14" fill="none" stroke="#3B5B6E" stroke-width="2.2" opacity="0.65" />
+      <!-- 彩燈小圓球（11 顆） -->
+      <circle class="bulb-twinkle" cx="85" cy="31" r="6" fill="#EAB308" />
+      <circle class="bulb-twinkle bulb-delay-1" cx="185" cy="35" r="6" fill="#D64545" />
+      <circle class="bulb-twinkle bulb-delay-2" cx="275" cy="21" r="5.5" fill="#40916C" />
+      <circle class="bulb-twinkle bulb-delay-3" cx="380" cy="30" r="6" fill="#77BFDF" />
+      <circle class="bulb-twinkle" cx="485" cy="37" r="6" fill="#EAB308" />
+      <circle class="bulb-twinkle bulb-delay-1" cx="595" cy="21" r="5.5" fill="#D64545" />
+      <circle class="bulb-twinkle bulb-delay-2" cx="715" cy="28" r="6" fill="#40916C" />
+      <circle class="bulb-twinkle bulb-delay-3" cx="825" cy="32" r="6" fill="#77BFDF" />
+      <circle class="bulb-twinkle" cx="930" cy="21" r="5.5" fill="#EAB308" />
+      <circle class="bulb-twinkle bulb-delay-1" cx="1040" cy="30" r="6" fill="#D64545" />
+      <circle class="bulb-twinkle bulb-delay-2" cx="1135" cy="22" r="5.5" fill="#40916C" />
+    </svg>
+
+    <div class="max-w-4xl mx-auto px-4 pt-1 pb-10 sm:pb-12 relative">
+      <div class="flex items-center justify-between gap-2 sm:gap-4">
+
+        <!-- 左側：可愛微笑圓雪人 SVG -->
+        <div class="w-20 sm:w-28 md:w-32 shrink-0 flex justify-center self-end -mb-5 sm:-mb-7">
+          <svg viewBox="0 0 120 145" class="w-full h-auto drop-shadow-sm" aria-label="戴紅圍巾的微笑雪人">
+            <!-- 樹枝手臂 -->
+            <path d="M30 88 L8 72 M16 78 L12 66" stroke="#6B4F3A" stroke-width="4" stroke-linecap="round" />
+            <path d="M90 88 L112 72 M104 78 L108 66" stroke="#6B4F3A" stroke-width="4" stroke-linecap="round" />
+            <!-- 下半身圓球 -->
+            <circle cx="60" cy="102" r="34" fill="#FFFFFF" stroke="#B9DCF0" stroke-width="2.5" />
+            <!-- 腹部紐扣 -->
+            <circle cx="60" cy="95" r="3.5" fill="#2D6A4F" />
+            <circle cx="60" cy="109" r="3.5" fill="#2D6A4F" />
+            <!-- 頭部圓球 -->
+            <circle cx="60" cy="54" r="24" fill="#FFFFFF" stroke="#B9DCF0" stroke-width="2.5" />
+            <!-- 粉紅腮紅 -->
+            <ellipse cx="47" cy="58" rx="4.5" ry="2.8" fill="#F4A6A6" opacity="0.7" />
+            <ellipse cx="73" cy="58" rx="4.5" ry="2.8" fill="#F4A6A6" opacity="0.7" />
+            <!-- 眼睛 -->
+            <circle cx="52" cy="49" r="2.8" fill="#1E3340" />
+            <circle cx="68" cy="49" r="2.8" fill="#1E3340" />
+            <circle cx="53" cy="48" r="1" fill="#FFFFFF" />
+            <circle cx="69" cy="48" r="1" fill="#FFFFFF" />
+            <!-- 胡蘿蔔鼻子 -->
+            <polygon points="60,52 75,56 60,59" fill="#F08A30" />
+            <!-- 微笑 -->
+            <path d="M51 64 Q60 70 69 64" fill="none" stroke="#1E3340" stroke-width="2.2" stroke-linecap="round" />
+            <!-- 暖莓紅圍巾 -->
+            <path d="M39 73 Q60 82 81 73 Q84 79 78 82 Q60 90 42 82 Q36 79 39 73 Z" fill="#D64545" />
+            <path d="M68 80 L76 101 Q71 104 64 102 L61 82 Z" fill="#C23A3A" />
+            <line x1="65" y1="100" x2="65" y2="105" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="70" y1="101" x2="70" y2="106" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="75" y1="100" x2="75" y2="105" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+            <!-- 黑色高帽 -->
+            <rect x="38" y="29" width="44" height="6" rx="3" fill="#243540" />
+            <rect x="45" y="10" width="30" height="21" rx="3" fill="#243540" />
+            <rect x="45" y="24" width="30" height="5" fill="#D64545" />
+            <!-- 帽飾小冬青葉與果實 -->
+            <ellipse cx="47" cy="26" rx="5" ry="2.8" transform="rotate(-25 47 26)" fill="#40916C" />
+            <circle cx="51" cy="27" r="2.2" fill="#EAB308" />
+          </svg>
+        </div>
+
+        <!-- 中間：標題與快速連結 -->
+        <div class="flex-1 text-center min-w-0 z-10">
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-white/80 text-pine border border-iceBorder shadow-sm">
+            <span>❄️</span><span>CHRISTMAS TRIP · 2026</span>
+          </span>
+          <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-pineDark tracking-tight mt-2">
+            台中聖誕 4 天 3 夜
+          </h1>
+          <p class="text-xs sm:text-sm font-medium text-iceBlue mt-1.5">
+            12/24–12/27｜微行旅・開車慢遊
+          </p>
+
+          <!-- 快速外部連結 -->
+          <div class="flex flex-wrap items-center justify-center gap-2 mt-3.5">
+            <a href="https://maps.app.goo.gl/f2HXLi1QM1hvrrsRA" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-iceBlue border border-iceBorder hover:border-iceBlue hover:bg-iceMist transition shadow-sm">
+              <span>📍</span><span>Google 地圖總清單</span><span>↗</span>
+            </a>
+            <a href="https://www.booking.com/hotel/tw/wei-xing-lu.zh-tw.html" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-pine text-white border border-pine hover:bg-pineDark transition shadow-sm">
+              <span>🏨</span><span>微行旅 Booking</span><span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 右側：多層次綠色聖誕樹 SVG -->
+        <div class="w-20 sm:w-28 md:w-32 shrink-0 flex justify-center self-end -mb-5 sm:-mb-7">
+          <svg viewBox="0 0 120 148" class="w-full h-auto drop-shadow-sm" aria-label="綠色積雪聖誕樹">
+            <!-- 樹幹 -->
+            <rect x="50" y="114" width="20" height="22" rx="3" fill="#7A5236" />
+            <!-- 最下層松樹 -->
+            <polygon points="60,52 14,116 106,116" fill="#2D6A4F" />
+            <path d="M18 114 Q36 104 60 112 Q84 104 102 114 L106 116 L14 116 Z" fill="#FFFFFF" opacity="0.88" />
+            <!-- 中層松樹 -->
+            <polygon points="60,34 22,86 98,86" fill="#357A5B" />
+            <path d="M26 84 Q42 75 60 82 Q78 75 94 84 L98 86 L22 86 Z" fill="#FFFFFF" opacity="0.9" />
+            <!-- 頂層松樹 -->
+            <polygon points="60,16 32,60 88,60" fill="#40916C" />
+            <path d="M35 58 Q48 51 60 56 Q72 51 85 58 L88 60 L32 60 Z" fill="#FFFFFF" opacity="0.92" />
+            <!-- 裝飾彩球與微閃燈光 -->
+            <circle class="bulb-twinkle" cx="48" cy="48" r="4" fill="#D64545" />
+            <circle class="bulb-twinkle bulb-delay-1" cx="71" cy="50" r="3.6" fill="#EAB308" />
+            <circle class="bulb-twinkle bulb-delay-2" cx="40" cy="76" r="4.2" fill="#EAB308" />
+            <circle class="bulb-twinkle bulb-delay-3" cx="62" cy="71" r="4" fill="#77BFDF" />
+            <circle class="bulb-twinkle" cx="80" cy="77" r="4.2" fill="#D64545" />
+            <circle class="bulb-twinkle bulb-delay-1" cx="35" cy="103" r="4.5" fill="#D64545" />
+            <circle class="bulb-twinkle bulb-delay-2" cx="57" cy="99" r="4" fill="#EAB308" />
+            <circle class="bulb-twinkle bulb-delay-3" cx="79" cy="104" r="4.5" fill="#77BFDF" />
+            <!-- 樹頂金色星星 -->
+            <polygon points="60,2 64,11 74,12 66.5,18.8 68.8,28.5 60,23.2 51.2,28.5 53.5,18.8 46,12 56,11" fill="#EAB308" stroke="#CA8A04" stroke-width="1" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 柔和雪波浪底邊 -->
+    <svg class="absolute bottom-0 inset-x-0 w-full h-5 sm:h-7 block pointer-events-none" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,20 Q240,2 480,22 T960,18 T1200,24 L1200,40 L0,40 Z" fill="#F5FBFE" />
+    </svg>
+  </header>
+
+  <!-- 電腦版固定頂部分頁導覽列（嚴格 3 個分頁） -->
+  <div class="hidden md:block sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-iceBorder shadow-sm">
+    <nav class="max-w-4xl mx-auto px-4 py-2 grid grid-cols-3 gap-2" aria-label="主要導覽">
+      <button type="button" data-action="switch-tab" data-value="itinerary"
+        class="desktop-nav-btn py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition">
+        <span>📅</span><span>每日行程</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-value="places"
+        class="desktop-nav-btn py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition">
+        <span>🍜</span><span>美食＆景點</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-value="parking"
+        class="desktop-nav-btn py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition">
+        <span>🅿️</span><span>停車場總覽</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 主要內容區 -->
+  <main class="relative z-10 max-w-4xl mx-auto px-4 pt-5 pb-24 md:pb-12">
+
+    <!-- ==================== TAB 1：每日行程 ==================== -->
+    <section id="tab-itinerary" class="tab-panel space-y-4">
+      <!-- 4 天切換膠囊 -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="day-pills">
+        <button type="button" data-action="select-day" data-value="day1" class="day-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold border transition">
+          12/24 (四)
+        </button>
+        <button type="button" data-action="select-day" data-value="day2" class="day-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold border transition">
+          12/25 (五) 聖誕節
+        </button>
+        <button type="button" data-action="select-day" data-value="day3" class="day-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold border transition">
+          12/26 (六) 夜景
+        </button>
+        <button type="button" data-action="select-day" data-value="day4" class="day-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold border transition">
+          12/27 (日)
+        </button>
+      </div>
+
+      <!-- 當日總覽橫幅 -->
+      <div id="day-banner" class="bg-white/95 border border-iceBorder rounded-2xl p-4 frost-shadow"></div>
+
+      <!-- 時間軸卡片容器 -->
+      <div id="timeline-container" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 2：美食＆景點（37 處） ==================== -->
+    <section id="tab-places" class="tab-panel hidden space-y-4">
+      <div class="bg-white/95 border border-iceBorder rounded-2xl p-4 frost-shadow space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold tracking-wider uppercase text-iceBlue">FOOD &amp; SPOTS</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-pineDark mt-0.5">美食＆景點（共 37 處）</h2>
+            <p class="text-xs text-muted mt-1">完整收錄「⭐ 我的地盤讚讚」27 處與行程 10 處地標，無重複。</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="places-count-badge" class="shrink-0 px-3 py-1 rounded-full text-xs font-bold bg-iceMist text-iceBlue border border-iceBorder">
+              顯示 37 / 37 處
+            </span>
+            <button type="button" data-action="reset-filters"
+              class="shrink-0 px-3 py-1 rounded-full text-xs font-bold bg-white text-muted border border-iceBorder hover:text-pineDark hover:border-pine transition">
+              重設篩選
+            </button>
+          </div>
+        </div>
+
+        <!-- 關鍵字即時搜尋框 -->
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm pointer-events-none" aria-hidden="true">🔍</span>
+          <input id="place-search" type="text" placeholder="搜尋店名、商圈、菜色或標籤..."
+            class="w-full bg-iceSoft border border-iceBorder rounded-xl pl-9 pr-16 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-iceBlue focus:bg-white transition" />
+          <button id="search-clear-btn" type="button" data-action="clear-search"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg text-xs font-bold bg-iceMist text-iceBlue hover:bg-iceBorder transition">
+            清除
+          </button>
+        </div>
+
+        <!-- 商圈區域篩選 -->
+        <div>
+          <div class="text-[11px] font-bold text-muted mb-1.5">📍 商圈區域</div>
+          <div id="area-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+        </div>
+      </div>
+
+      <!-- 37 張卡片網格 -->
+      <div id="places-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== TAB 3：停車場總覽 ==================== -->
+    <section id="tab-parking" class="tab-panel hidden space-y-4">
+      <!-- 1) 12/25 主要停車 -->
+      <div class="bg-white/95 border border-iceBorder rounded-2xl p-4 frost-shadow">
+        <span class="text-[11px] font-bold tracking-wider uppercase text-iceBlue">12/25 MAIN PARKING</span>
+        <h2 class="font-serif text-lg sm:text-xl font-bold text-pineDark mt-0.5">12/25 行程主要停車</h2>
+        <div id="main-parking-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3"></div>
+      </div>
+
+      <!-- 2) 12/25 晚餐攪拌寓所方案 B（6 個雙向連動） -->
+      <div class="bg-white/95 border border-iceBorder rounded-2xl p-4 frost-shadow space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold tracking-wider uppercase text-pine">12/25 晚餐「攪拌寓所」方案 B</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-pineDark mt-0.5">方案 B 停車場（全 6 個）</h2>
+            <p class="text-xs text-muted mt-1">點擊「設為目前方案 B 停車點」會即時同步回每日行程 12/25。</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-action="set-scheme" data-value="A"
+              class="scheme-quick-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">
+              方案 A 步行
+            </button>
+            <button type="button" data-action="set-scheme" data-value="B"
+              class="scheme-quick-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">
+              方案 B 移車
+            </button>
+          </div>
+        </div>
+        <div id="scheme-b-parking-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- 3) 其他天數停車資訊 -->
+      <div class="bg-white/95 border border-iceBorder rounded-2xl p-4 frost-shadow">
+        <span class="text-[11px] font-bold tracking-wider uppercase text-iceBlue">OTHER DAYS PARKING</span>
+        <h2 class="font-serif text-lg sm:text-xl font-bold text-pineDark mt-0.5">其他天數停車資訊</h2>
+        <div id="other-parking-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 手機版底部固定導覽列（3 個分頁） -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-iceBorder px-2 py-1.5 shadow-[0_-4px_16px_rgba(43,125,163,0.12)]" aria-label="手機版導覽">
+    <div class="grid grid-cols-3 gap-1">
+      <button type="button" data-action="switch-tab" data-value="itinerary"
+        class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] transition">
+        <span class="text-base leading-none mb-1">📅</span>
+        <span>每日行程</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-value="places"
+        class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] transition">
+        <span class="text-base leading-none mb-1">🍜</span>
+        <span>美食＆景點</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-value="parking"
+        class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] transition">
+        <span class="text-base leading-none mb-1">🅿️</span>
+        <span>停車場總覽</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 全螢幕圖片燈箱 -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-ink/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <div class="relative max-w-3xl w-full text-center">
+      <button type="button" data-action="close-lightbox" aria-label="關閉燈箱"
+        class="absolute -top-3 -right-2 sm:-right-4 w-9 h-9 rounded-full bg-pine text-white border-2 border-white text-base font-bold flex items-center justify-center shadow-lg hover:bg-pineDark transition">
+        ✕
+      </button>
+      <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[80vh] mx-auto rounded-2xl shadow-2xl bg-white" />
+      <p id="lightbox-title" class="mt-3 text-sm font-medium text-white"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== 工具函式 ====================
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function mapsUrl(query) {
+        return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+      }
+
+      // ==================== 停車場資料 ====================
+      var MAIN_PARKING_DEC25 = [
+        {
+          name: '台中車站地下停車場',
+          address: '401臺中市東區干城里新民街103號',
+          fee: '24 小時開放',
+          note: '12/25 10:25–10:30 停放，🚶 約 6 分（400 公尺）至宮原眼科。',
+          query: '台中車站地下停車場 401臺中市東區干城里新民街103號'
+        },
+        {
+          name: '台灣聯通停車場-台中草悟廣場',
+          address: '臺中市西區英才路534號（B1–B3）',
+          fee: '依現場公告',
+          note: '12/25 11:45 停放，伴手禮可先放車上；方案 B 時 18:30–18:35 下 B1–B3 取車。',
+          query: '台灣聯通停車場-台中草悟廣場'
+        }
+      ];
+
+      var SCHEME_B_LOTS = [
+        {
+          id: 'lot1',
+          name: 'Times 台中公益路停車場',
+          walk: '走 4 分',
+          fee: '50 元／半小時、可刷卡',
+          address: '西區公益路周邊',
+          query: 'Times 台中公益路停車場'
+        },
+        {
+          id: 'lot2',
+          name: '有夠亮停車場',
+          walk: '走 4 分',
+          fee: '依現場公告',
+          address: '西區精誠商圈周邊',
+          query: '有夠亮停車場 台中'
+        },
+        {
+          id: 'lot3',
+          name: 'Times 台中忠明南路停車場',
+          walk: '走 4 分',
+          fee: '100 元／時、僅約 7 格易滿',
+          address: '西區忠明南路周邊',
+          query: 'Times 台中忠明南路停車場'
+        },
+        {
+          id: 'lot4',
+          name: '台灣聯通停車場-台中大忠場',
+          walk: '走 7 分',
+          fee: '50 元／半小時、可刷卡',
+          address: '西區大忠街周邊',
+          query: '台灣聯通停車場-台中大忠場'
+        },
+        {
+          id: 'lot5',
+          name: '大新停車場',
+          walk: '走 8 分',
+          fee: '10 元／半小時、約 34 格',
+          address: '大墩十二街102號',
+          query: '大新停車場 大墩十二街102號'
+        },
+        {
+          id: 'lot6',
+          name: '東興立體停車場',
+          walk: '走 9 分',
+          fee: '室內約 361 格、25 元／半小時（假日無上限）',
+          address: '東興路三段332號',
+          query: '東興立體停車場 東興路三段332號'
+        }
+      ];
+
+      var OTHER_DAYS_PARKING = [
+        {
+          name: 'Micro Hotel 微行旅旁付費停車',
+          address: '407臺中市西屯區西平里福星路333號（旁邊）',
+          fee: '需付費',
+          note: '12/24 晚間抵達 Check-in，飯店旁邊即可停車。',
+          query: 'Micro Hotel 微行旅 407臺中市西屯區西平里福星路333號'
+        },
+        {
+          name: '東海大學（教堂／乳品小棧）',
+          address: '西屯區臺灣大道四段1727號',
+          fee: '依校內收費規定',
+          note: '12/26 12:25–13:20 停留，之後開車前往東海別墅夜市。',
+          query: '東海大學'
+        },
+        {
+          name: 'MITSUI OUTLET PARK 台中港',
+          address: '梧棲區臺灣大道十段168號',
+          fee: '依商場公告',
+          note: '12/26 15:00–17:15 停留（摩天輪＋雪花秀）。',
+          query: 'MITSUI OUTLET PARK 台中港'
+        },
+        {
+          name: '黑 森林景觀咖啡',
+          address: '沙鹿區',
+          fee: '現場候位／依現場公告',
+          note: '12/26 夜景站點（距離沙鹿月老廟約 3 分鐘車程）。',
+          query: '黑 森林景觀咖啡 沙鹿'
+        }
+      ];
+
+      // ==================== 每日行程資料 ====================
+      var ITINERARY = {
+        day1: {
+          title: '12/24 (四)',
+          subtitle: '19:00 開車出發 → 微行旅 Check-in → 逢甲夜市',
+          stops: [
+            {
+              num: 1,
+              icon: '🚗',
+              time: '19:00',
+              tag: '出發',
+              title: '開車出發前往台中',
+              meta: '交通：開車',
+              note: '19:00 準時出發前往台中逢甲周邊。',
+              slug: 'd1-1',
+              transit: '前往 Micro Hotel 微行旅',
+              maps: [{ label: 'Micro Hotel 微行旅', query: 'Micro Hotel 微行旅 407臺中市西屯區西平里福星路333號' }]
+            },
+            {
+              num: 2,
+              icon: '🏨',
+              time: '晚間',
+              tag: '住宿',
+              title: 'Micro Hotel 微行旅 Check-in',
+              meta: '407臺中市西屯區西平里福星路333號',
+              note: '旁邊就可以停車但要錢。',
+              slug: 'd1-2',
+              transit: '🚶 步行前往逢甲商圈',
+              maps: [{ label: 'Micro Hotel 微行旅', query: 'Micro Hotel 微行旅 407臺中市西屯區西平里福星路333號' }]
+            },
+            {
+              num: 3,
+              icon: '🌃',
+              time: '晚間',
+              tag: '夜市',
+              title: '走路逢甲 ＋ 逢甲夜市',
+              meta: '西屯區逢甲商圈',
+              note: '入住後步行逛逢甲與逢甲夜市吃宵夜。',
+              slug: 'd1-3',
+              transit: '',
+              maps: [{ label: '逢甲夜市', query: '逢甲夜市 台中' }]
+            }
+          ]
+        },
+        day2: {
+          title: '12/25 (五) 聖誕節',
+          subtitle: '10:00 後出門｜聖誕主樹「流光之森」與壞聖誕市集',
+          stops: [
+            {
+              num: 1,
+              icon: '🚗',
+              time: '10:00',
+              tag: '出發',
+              title: 'Micro Hotel 微行旅 出發',
+              meta: '407臺中市西屯區西平里福星路333號',
+              note: '10:00 從微行旅開車出發。',
+              slug: 'd2-1',
+              transit: '🚗 約 23–28 分（7.7 公里）',
+              maps: [{ label: 'Micro Hotel 微行旅', query: 'Micro Hotel 微行旅 407臺中市西屯區西平里福星路333號' }]
+            },
+            {
+              num: 2,
+              icon: '🅿️',
+              time: '10:25–10:30',
+              tag: '停車',
+              title: '台中車站地下停車場',
+              meta: '401臺中市東區干城里新民街103號｜24 小時開放',
+              note: '停妥後步行前往宮原眼科。',
+              slug: 'd2-2',
+              transit: '🚶 約 6 分（400 公尺）',
+              maps: [{ label: '台中車站地下停車場', query: '台中車站地下停車場 401臺中市東區干城里新民街103號' }]
+            },
+            {
+              num: 3,
+              icon: '🍨',
+              time: '10:35–11:15',
+              tag: '景點／伴手禮',
+              title: '宮原眼科',
+              meta: '400臺中市中區綠川里中山路20號｜每日 10:00–21:00',
+              note: '逛完後 🚶 約 6 分回停車場，11:20–11:25 取車出發。',
+              slug: 'd2-3',
+              transit: '🚗 約 11 分（2.9 公里，接近中午車流偏多、預留進場緩衝）',
+              maps: [{ label: '宮原眼科', query: '宮原眼科 400臺中市中區綠川里中山路20號' }]
+            },
+            {
+              num: 4,
+              icon: '🅿️',
+              time: '11:45',
+              tag: '停車',
+              title: '台灣聯通停車場-台中草悟廣場',
+              meta: '伴手禮可先放車上',
+              note: '先將伴手禮放在車上，步行前往午餐。',
+              slug: 'd2-4',
+              transit: '🚶 約 14 分（950 公尺）',
+              maps: [{ label: '台灣聯通停車場-台中草悟廣場', query: '台灣聯通停車場-台中草悟廣場' }]
+            },
+            {
+              num: 5,
+              icon: '🍛',
+              time: '12:00–13:15',
+              tag: '午餐',
+              title: '午餐：福屋割包 湯咖哩',
+              meta: '蔬食｜週五 12:00–19:30',
+              note: '享用蔬食湯咖哩與割包。',
+              slug: 'd2-5',
+              transit: '🚶 約 3 分（180 公尺）',
+              maps: [{ label: '福屋割包 湯咖哩', query: '福屋割包 湯咖哩 台中' }]
+            },
+            {
+              num: 6,
+              icon: '🏘️',
+              time: '13:20–14:45',
+              tag: '散步',
+              title: '審計新村',
+              meta: '勤美審計商圈',
+              note: '逛逛文創老宿舍與聚落小店。',
+              slug: 'd2-6',
+              transit: '🚶 約 11 分（800 公尺）',
+              maps: [{ label: '審計新村', query: '審計新村 台中' }]
+            },
+            {
+              num: 7,
+              icon: '🎄',
+              time: '14:55–17:45',
+              tag: '聖誕主樹',
+              title: '勤美誠品綠園道',
+              meta: '17:00 看 8 米聖誕主樹「流光之森」與 250 米「光之道」',
+              note: '「流光之森」17:00–21:30 每 10 分鐘一場聲光秀。',
+              slug: 'd2-7',
+              transit: '🚶 約 5 分（350 公尺）',
+              maps: [{ label: '勤美誠品綠園道', query: '勤美誠品綠園道 台中' }]
+            },
+            {
+              num: 8,
+              icon: '🎪',
+              time: '17:50–18:35',
+              tag: '聖誕市集',
+              title: 'PARK2 草悟廣場',
+              meta: '週五 09:00–01:00｜12/25–12/27 壞聖誕俱樂部市集',
+              note: '下方可切換前往晚餐「攪拌寓所」的方案 A（步行）或方案 B（太冷改移車）。',
+              slug: 'd2-8',
+              isSchemeSwitch: true,
+              transit: '↓ 依下方所選方案前往攪拌寓所',
+              maps: [{ label: 'PARK2 草悟廣場', query: 'PARK2 草悟廣場 台中' }]
+            },
+            {
+              num: 9,
+              icon: '🍸',
+              time: '19:00–20:30',
+              tag: '晚餐・僅收現金',
+              title: '晚餐：攪拌寓所',
+              meta: '403臺中市西區公平里精誠十二街16號｜週五 19:00–02:00，僅收現金、建議訂位',
+              note: '僅收現金、建議訂位。',
+              slug: 'd2-9',
+              isDynamicReturn: true,
+              transit: '返回 Micro Hotel 微行旅',
+              maps: [{ label: '攪拌寓所', query: '攪拌寓所 403臺中市西區公平里精誠十二街16號' }]
+            },
+            {
+              num: 10,
+              icon: '🏠',
+              time: '晚間',
+              tag: '聖誕活動',
+              title: '回到 Micro Hotel 微行旅 做薑餅屋',
+              meta: '407臺中市西屯區西平里福星路333號',
+              note: '回飯店一起做薑餅屋！',
+              slug: 'd2-10',
+              transit: '',
+              maps: [{ label: 'Micro Hotel 微行旅', query: 'Micro Hotel 微行旅 407臺中市西屯區西平里福星路333號' }]
+            }
+          ]
+        },
+        day3: {
+          title: '12/26 (六) 夜景',
+          subtitle: '11:00 後出門｜海線夕陽與沙鹿夜景，編號已順好 1–7',
+          stops: [
+            {
+              num: 1,
+              icon: '🍳',
+              time: '11:20 出發',
+              tag: '出發',
+              title: '飯店早餐 → 從 Micro Hotel 微行旅 出發',
+              meta: '11:00 後出門',
+              note: '享用飯店早餐後開車出發。',
+              slug: 'd3-1',
+              transit: '🚗 約 11 分（2.7 公里）',
+              maps: [{ label: 'Micro Hotel 微行旅', query: 'Micro Hotel 微行旅 407臺中市西屯區西平里福星路333號' }]
+            },
+            {
+              num: 2,
+              icon: '🏛️',
+              time: '11:35–12:10',
+              tag: '景點',
+              title: '臺中國家歌劇院',
+              meta: '西屯區七期',
+              note: '欣賞指標曲線建築與拍照散步。',
+              slug: 'd3-2',
+              transit: '🚗 約 13 分（5.6 公里）',
+              maps: [{ label: '臺中國家歌劇院', query: '臺中國家歌劇院' }]
+            },
+            {
+              num: 3,
+              icon: '⛪',
+              time: '12:25–13:20',
+              tag: '校園散步',
+              title: '東海大學（教堂＋乳品小棧）',
+              meta: '路思義教堂＆乳品小棧',
+              note: '參觀教堂與乳品小棧鲜乳冰品。',
+              slug: 'd3-3',
+              transit: '🚗 約 4 分（1.2 公里）',
+              maps: [
+                { label: '路思義教堂', query: '路思義教堂 東海大學' },
+                { label: '東海大學乳品小棧', query: '東海大學乳品小棧' }
+              ]
+            },
+            {
+              num: 4,
+              icon: '🍡',
+              time: '13:30–14:30',
+              tag: '商圈小吃',
+              title: '東海別墅夜市',
+              meta: '龍井區新興路',
+              note: '逛校園旁特色小吃與學生商圈。',
+              slug: 'd3-4',
+              transit: '🚗 約 28 分（14.3 公里）',
+              maps: [{ label: '東海別墅夜市', query: '東海別墅夜市' }]
+            },
+            {
+              num: 5,
+              icon: '🎡',
+              time: '15:00–17:15',
+              tag: 'Outlet',
+              title: 'MITSUI OUTLET PARK 台中港',
+              meta: '摩天輪＋雪花秀',
+              note: '臨海購物中心逛街、搭摩天輪與看雪花秀。',
+              slug: 'd3-5',
+              transit: '🚗 直開阿財約 21 分（8.3 公里）',
+              maps: [{ label: 'MITSUI OUTLET PARK 台中港', query: 'MITSUI OUTLET PARK 台中港' }]
+            },
+            {
+              num: 6,
+              icon: '🍚',
+              time: '晚餐（看狀況）',
+              tag: '海線美食・僅現金',
+              title: '阿財米糕店 ＋ 步行買 梧棲小鎮鹹蛋糕 清水店 ／ 華得來(清水店)',
+              meta: '阿財（週六 10:00–19:00，僅現金）｜鹹蛋糕（08:30–20:30）｜華得來（09:30–21:00）',
+              note: '視現場狀況享用阿財米糕，並步行順買鹹蛋糕與華得來。',
+              slug: 'd3-6',
+              transit: '🚗 阿財→月老廟 約 20 分（8.7 公里）',
+              maps: [
+                { label: '阿財米糕店', query: '阿財米糕店 清水區' },
+                { label: '梧棲小鎮鹹蛋糕 清水店', query: '梧棲小鎮鹹蛋糕 清水店' },
+                { label: '華得來(清水店)', query: '華得來 清水店' }
+              ]
+            },
+            {
+              num: 7,
+              icon: '✨',
+              time: '夜景 → 回飯店',
+              tag: '夜景・僅現金／現場候位',
+              title: '沙鹿月老廟 ＋ 黑 森林景觀咖啡',
+              meta: '沙鹿月老廟（24 小時開放）｜黑 森林景觀咖啡（週六 17:00–00:00，僅現金、週六僅現場候位不可訂位）',
+              note: '🚗 月老廟→黑森林 約 3 分（900 公尺）→ 回微行旅 約 24 分（10.2 公里）。',
+              slug: 'd3-7',
+              transit: '',
+              maps: [
+                { label: '沙鹿月老廟', query: '沙鹿月老廟' },
+                { label: '黑 森林景觀咖啡', query: '黑 森林景觀咖啡 沙鹿' }
+              ]
+            }
+          ]
+        },
+        day4: {
+          title: '12/27 (日)',
+          subtitle: '睡飽退房 → 11:30 吃老井',
+          stops: [
+            {
+              num: 1,
+              icon: '😴',
+              time: '上午',
+              tag: '休息',
+              title: '哥哥睡到開心為止',
+              meta: 'Micro Hotel 微行旅',
+              note: '輕鬆睡飽。',
+              slug: 'd4-1',
+              transit: '',
+              maps: [{ label: 'Micro Hotel 微行旅', query: 'Micro Hotel 微行旅 407臺中市西屯區西平里福星路333號' }]
+            },
+            {
+              num: 2,
+              icon: '🥐',
+              time: '上午',
+              tag: '早餐',
+              title: '飯店早餐',
+              meta: 'Micro Hotel 微行旅',
+              note: '享用飯店早餐。',
+              slug: 'd4-2',
+              transit: '',
+              maps: [{ label: 'Micro Hotel 微行旅', query: 'Micro Hotel 微行旅 407臺中市西屯區西平里福星路333號' }]
+            },
+            {
+              num: 3,
+              icon: '🔥',
+              time: '11:30',
+              tag: '退房＆午餐',
+              title: '退房 ＋ 吃老井',
+              meta: '11:30',
+              note: '退房後吃老井。',
+              slug: 'd4-3',
+              transit: '',
+              maps: [{ label: '老井極上燒肉 台中福科店', query: '老井極上燒肉 台中福科店 台中市西屯區福科路18號' }]
+            }
+          ]
+        }
+      };
+
+      // ==================== 美食＆景點資料（完整 37 處，無重複） ====================
+      var PLACES = [
+        // ▼ 我的地盤讚讚（全部 27 處）
+        {
+          inSavedList: true,
+          name: '東海龍門客棧美食仙草凍芋圓之家總店',
+          rating: '4.1 (2,021)',
+          price: '$1-200',
+          area: '東海／龍井',
+          cat: '甜點／冰品／烘焙',
+          address: '台中市龍井區新興路1巷19號',
+          hours: '週一–四、日 11:30–23:00；週五–六 11:30–23:30',
+          what: '仙草凍、芋圓、豆花甜品',
+          highlight: '點心名店',
+          note: '',
+          cashOnly: false,
+          query: '東海龍門客棧美食仙草凍芋圓之家總店 台中市龍井區新興路1巷19號'
+        },
+        {
+          inSavedList: true,
+          name: '東海何媽媽冰店',
+          rating: '4.2 (1,065)',
+          price: '$1-200',
+          area: '東海／龍井',
+          cat: '甜點／冰品／烘焙',
+          address: '台中市龍井區臺灣大道五段3巷6弄28號、30號',
+          hours: '14:00–21:00',
+          what: '季節限定水果冰品、古早味湯圓與剉冰',
+          highlight: '東海商圈人氣冰品店',
+          note: '',
+          cashOnly: false,
+          query: '東海何媽媽冰店 台中市龍井區臺灣大道五段3巷6弄28號'
+        },
+        {
+          inSavedList: true,
+          name: '哞哞屋 （休假請看臉書粉絲團，2:30開始營業～賣完為止）',
+          rating: '4.4 (704)',
+          price: '',
+          area: '東海／龍井',
+          cat: '甜點／冰品／烘焙',
+          address: '台中市龍井區新興路東興巷40號',
+          hours: '14:30 起至賣完（休假請看臉書粉絲團）',
+          what: '牛角泡芙、黃金牛角與現烤烘焙甜點',
+          highlight: '現烤售完為止',
+          note: '',
+          cashOnly: false,
+          query: '哞哞屋 台中市龍井區新興路東興巷40號'
+        },
+        {
+          inSavedList: true,
+          name: '草根豐味綠豆沙牛乳 - 逢甲店',
+          rating: '4.1 (285)',
+          price: '$1-200',
+          area: '逢甲／西屯',
+          cat: '手搖／咖啡／酒吧',
+          address: '台中市西屯區逢甲路22號',
+          hours: '週一–四 15:00–23:00；週五–日 15:30–23:00（週六至 23:30，依門市公告為準）',
+          what: '綠豆沙牛乳、綠豆沙與古早味茶飲',
+          highlight: '逢甲商圈解渴飲品',
+          note: '',
+          cashOnly: false,
+          query: '草根豐味綠豆沙牛乳 逢甲店 台中市西屯區逢甲路22號'
+        },
+        {
+          inSavedList: true,
+          name: '福湯圓冰火湯圓',
+          rating: '4.6 (1,433)',
+          price: '$1-200',
+          area: '逢甲／西屯',
+          cat: '甜點／冰品／烘焙',
+          address: '台中市西屯區文華路127巷2號',
+          hours: '週二–日 17:00–00:00（週一公休）',
+          what: '桂花冰火湯圓（熱湯圓＋碎冰）',
+          highlight: '冰熱交融桂花香氣',
+          note: '',
+          cashOnly: false,
+          query: '福湯圓冰火湯圓 台中市西屯區文華路127巷2號'
+        },
+        {
+          inSavedList: true,
+          name: '逢甲丹丹香蔥油餅',
+          rating: '4.1 (554)',
+          price: '$1-200',
+          area: '逢甲／西屯',
+          cat: '夜市／小吃／伴手禮',
+          address: '台中市西屯區逢甲路21號',
+          hours: '每日 15:30–00:30',
+          what: '現煎香酥蔥油餅與多款調味粉口味',
+          highlight: '逢甲必逛蔥油餅攤位',
+          note: '',
+          cashOnly: false,
+          query: '逢甲丹丹香蔥油餅 台中市西屯區逢甲路21號'
+        },
+        {
+          inSavedList: true,
+          name: '攪拌寓所',
+          rating: '4.8 (752)',
+          price: '$400-1,200',
+          area: '勤美草悟道／西區',
+          cat: '手搖／咖啡／酒吧',
+          address: '403臺中市西區公平里精誠十二街16號',
+          hours: '週五 19:00–02:00',
+          what: '雞尾酒酒吧與餐酒料理',
+          highlight: '12/25 晚餐站點｜僅收現金、建議訂位',
+          note: '僅收現金、建議訂位',
+          cashOnly: true,
+          query: '攪拌寓所 403臺中市西區公平里精誠十二街16號'
+        },
+        {
+          inSavedList: true,
+          name: '福屋割包 湯咖哩',
+          rating: '4.4 (472)',
+          price: '$200-400',
+          area: '勤美草悟道／西區',
+          cat: '正餐／咖哩／麵食',
+          address: '勤美審計商圈',
+          hours: '週五 12:00–19:30（不定休見店家公告）',
+          what: '蔬食湯咖哩與割包料理',
+          highlight: '12/25 午餐站點',
+          note: '',
+          cashOnly: false,
+          query: '福屋割包 湯咖哩 台中'
+        },
+        {
+          inSavedList: true,
+          name: '旨味日式料理',
+          rating: '4.7 (238)',
+          price: '',
+          area: '逢甲／西屯',
+          cat: '正餐／咖哩／麵食',
+          address: '台中市西屯區福星路511巷1號',
+          hours: '週一、三–日 18:00–00:00（週二公休）',
+          what: '深夜日式料理與生魚片、握壽司',
+          highlight: '營業至凌晨的高評價日料',
+          note: '',
+          cashOnly: false,
+          query: '旨味日式料理 台中市西屯區福星路511巷1號'
+        },
+        {
+          inSavedList: true,
+          name: '逢甲貳食早午餐',
+          rating: '4.7 (3,147)',
+          price: '$200-400',
+          area: '逢甲／西屯',
+          cat: '早午餐／早餐',
+          address: '台中市西屯區西安街88號',
+          hours: '09:00–17:00',
+          what: '人氣老宅質感早午餐盤與飲品',
+          highlight: '逢甲商圈高人氣早午餐',
+          note: '',
+          cashOnly: false,
+          query: '逢甲貳食早午餐 台中市西屯區西安街88號'
+        },
+        {
+          inSavedList: true,
+          name: '傻瓜麵',
+          rating: '4.0 (730)',
+          price: '$1-200',
+          area: '逢甲／西屯',
+          cat: '正餐／咖哩／麵食',
+          address: '台中市西屯區逢甲路19巷3-1號',
+          hours: '每日 10:30–19:30',
+          what: '古早味福州傻瓜乾麵與湯品小菜',
+          highlight: '逢甲巷內平價乾麵',
+          note: '',
+          cashOnly: false,
+          query: '傻瓜麵 台中市西屯區逢甲路19巷3-1號'
+        },
+        {
+          inSavedList: true,
+          name: '逢甲燒餅豆漿',
+          rating: '4.0 (2,517)',
+          price: '$1-200',
+          area: '逢甲／西屯',
+          cat: '早午餐／早餐',
+          address: '台中市西屯區福星路315號',
+          hours: '週一 21:00–00:00；週二–六 00:00–11:00、21:00–00:00；週日 00:00–11:00',
+          what: '深夜／早餐燒餅、油條、蛋餅與豆漿',
+          highlight: '就在微行旅附近',
+          note: '',
+          cashOnly: false,
+          query: '逢甲燒餅豆漿 台中市西屯區福星路315號'
+        },
+        {
+          inSavedList: true,
+          name: '花吃了豆',
+          rating: '4.3 (859)',
+          price: '',
+          area: '逢甲／西屯',
+          cat: '甜點／冰品／烘焙',
+          address: '台中市西屯區黎明路三段222號',
+          hours: '週二–日 11:00–21:00（週一公休）',
+          what: '豆花與各式手工甜品',
+          highlight: '手工甜品豆花店',
+          note: '',
+          cashOnly: false,
+          query: '花吃了豆 台中市西屯區黎明路三段222號'
+        },
+        {
+          inSavedList: true,
+          name: '老井極上燒肉 台中福科店',
+          rating: '4.9 (13,147)',
+          price: '',
+          area: '逢甲／西屯',
+          cat: '正餐／咖哩／麵食',
+          address: '台中市西屯區福科路18號',
+          hours: '週日 12/27 11:30 用餐',
+          what: '人氣日式燒肉套餐與桌邊服務',
+          highlight: '12/27 11:30 用餐',
+          note: '',
+          cashOnly: false,
+          query: '老井極上燒肉 台中福科店 台中市西屯區福科路18號'
+        },
+        {
+          inSavedList: true,
+          name: 'Micro Hotel 微行旅',
+          rating: '4.0 (602)',
+          price: '',
+          area: '逢甲／西屯',
+          cat: '景點／活動／住宿',
+          address: '407臺中市西屯區西平里福星路333號',
+          hours: '4 星級住宿',
+          what: '12/24–12/27 住宿基地（逢甲周邊）',
+          highlight: '旁邊即可付費停車',
+          note: '',
+          cashOnly: false,
+          query: 'Micro Hotel 微行旅 407臺中市西屯區西平里福星路333號'
+        },
+        {
+          inSavedList: true,
+          name: '老士官擀麵',
+          rating: '4.3 (3,011)',
+          price: '$1-200',
+          area: '清水／沙鹿／海線',
+          cat: '正餐／咖哩／麵食',
+          address: '台中市清水區鎮南街81之12號',
+          hours: '週二–六 08:00–13:30；週日 07:00–14:00（週一公休）',
+          what: '現擀手工眷村擀麵、酸辣湯與滷味小菜',
+          highlight: '曾獲米其林必比登推介',
+          note: '',
+          cashOnly: false,
+          query: '老士官擀麵 台中市清水區鎮南街81之12號'
+        },
+        {
+          inSavedList: true,
+          name: '梧棲小鎮鹹蛋糕 清水店',
+          rating: '4.0 (24)',
+          price: '$200-400',
+          area: '清水／沙鹿／海線',
+          cat: '夜市／小吃／伴手禮',
+          address: '清水區（阿財米糕店步行可買）',
+          hours: '08:30–20:30',
+          what: '古早味鹹蛋糕伴手禮',
+          highlight: '12/26 清水順遊伴手禮',
+          note: '',
+          cashOnly: false,
+          query: '梧棲小鎮鹹蛋糕 清水店'
+        },
+        {
+          inSavedList: true,
+          name: '黑 森林景觀咖啡',
+          rating: '4.3 (5,156)',
+          price: '$200-400',
+          area: '清水／沙鹿／海線',
+          cat: '手搖／咖啡／酒吧',
+          address: '沙鹿區',
+          hours: '週六 17:00–00:00',
+          what: '三角形玻璃屋夜景咖啡廳、輕食與飲品',
+          highlight: '12/26 夜景站點｜週六僅現場候位不可訂位',
+          note: '僅收現金、週六僅現場候位不可訂位',
+          cashOnly: true,
+          query: '黑 森林景觀咖啡 沙鹿'
+        },
+        {
+          inSavedList: true,
+          name: '沙鹿月老廟',
+          rating: '4.6 (2,497)',
+          price: '',
+          area: '清水／沙鹿／海線',
+          cat: '景點／活動／住宿',
+          address: '沙鹿區',
+          hours: '24 小時開放',
+          what: '求姻緣與夜色俯瞰據點',
+          highlight: '距離黑森林約 3 分鐘車程',
+          note: '',
+          cashOnly: false,
+          query: '沙鹿月老廟'
+        },
+        {
+          inSavedList: true,
+          name: '餛飩祖師 海鋒肉圓',
+          rating: '4.4 (1,011)',
+          price: '$1-200',
+          area: '清水／沙鹿／海線',
+          cat: '夜市／小吃／伴手禮',
+          address: '台中市清水區中興街83號',
+          hours: '11:00–19:00（週二公休）',
+          what: '在地脆皮炸肉圓與餛飩湯',
+          highlight: '清水在地人氣老店',
+          note: '',
+          cashOnly: false,
+          query: '餛飩祖師 海鋒肉圓 台中市清水區中興街83號'
+        },
+        {
+          inSavedList: true,
+          name: '阿財米糕店',
+          rating: '4.2 (12,016)',
+          price: '$1-200',
+          area: '清水／沙鹿／海線',
+          cat: '夜市／小吃／伴手禮',
+          address: '清水區',
+          hours: '週六 10:00–19:00',
+          what: '清水筒仔米糕、肉羹湯與財伯蛋',
+          highlight: '12/26 清水晚餐站點',
+          note: '僅收現金',
+          cashOnly: true,
+          query: '阿財米糕店 清水區'
+        },
+        {
+          inSavedList: true,
+          name: '早午山Brunch.Hill（ 無訂位 / 每日限量 / 咖哩飯麵停售）',
+          rating: '4.8 (372)',
+          price: '$200-400',
+          area: '勤美草悟道／西區',
+          cat: '早午餐／早餐',
+          address: '台中市西區精誠十七街4號',
+          hours: '週一、四–五 08:00–15:00；週六–日 10:00–18:00',
+          what: '早午餐盤與熱壓吐司',
+          highlight: '無訂位／每日限量／咖哩飯麵停售',
+          note: '',
+          cashOnly: false,
+          query: '早午山 Brunch.Hill 台中市西區精誠十七街4號'
+        },
+        {
+          inSavedList: true,
+          name: '植球甜甜圈',
+          rating: '4.8 (302)',
+          price: '$1-200',
+          area: '勤美草悟道／西區',
+          cat: '甜點／冰品／烘焙',
+          address: '台中市西區民生路368巷4弄12號',
+          hours: '週一、三–日 11:00–17:00（週二公休）',
+          what: '審計新村周邊手工甜甜圈',
+          highlight: '人氣質感甜甜圈小店',
+          note: '',
+          cashOnly: false,
+          query: '植球甜甜圈 台中市西區民生路368巷4弄12號'
+        },
+        {
+          inSavedList: true,
+          name: '小皮球麵包甜點 Le Petit Ballon',
+          rating: '4.5 (667)',
+          price: '$200-400',
+          area: '勤美草悟道／西區',
+          cat: '甜點／冰品／烘焙',
+          address: '台中市西區昇平街147號',
+          hours: '週三–日 14:30–19:00（週一、二公休）',
+          what: '歐式手工麵包與甜點',
+          highlight: '西區高評價烘焙',
+          note: '',
+          cashOnly: false,
+          query: '小皮球麵包甜點 Le Petit Ballon 台中市西區昇平街147號'
+        },
+        {
+          inSavedList: true,
+          name: '旅禾烘焙 美村旗艦店',
+          rating: '4.5 (2,418)',
+          price: '',
+          area: '勤美草悟道／西區',
+          cat: '甜點／冰品／烘焙',
+          address: '台中市西區美村路一段343號',
+          hours: '11:00–21:30',
+          what: '泡芙、可頌、吐司與特色烘焙伴手禮',
+          highlight: '旗艦店品項齊全',
+          note: '',
+          cashOnly: false,
+          query: '旅禾烘焙 美村旗艦店 台中市西區美村路一段343號'
+        },
+        {
+          inSavedList: true,
+          name: '盛食咖哩店-勤美店（最後點餐為營業結束前一小時',
+          rating: '4.5 (1,477)',
+          price: '$200-400',
+          area: '勤美草悟道／西區',
+          cat: '正餐／咖哩／麵食',
+          address: '台中市西區模範街23巷12之3號',
+          hours: '週一–五 11:30–15:00 / 17:30–21:00；週六–日 11:30–15:30 / 17:30–21:30（最後點餐為營業結束前一小時）',
+          what: '南印度／北印度風味咖哩與烤餅',
+          highlight: '勤美模範街人氣咖哩',
+          note: '',
+          cashOnly: false,
+          query: '盛食咖哩店 勤美店 台中市西區模範街23巷12之3號'
+        },
+        {
+          inSavedList: true,
+          name: '大茗本位製茶堂-勤美模範店',
+          rating: '',
+          price: '',
+          area: '勤美草悟道／西區',
+          cat: '手搖／咖啡／酒吧',
+          address: '台中市西區模範街23巷23號',
+          hours: '每日 10:00–22:00',
+          what: '酪梨奶蓋、蘋果玉露青與高山茶手搖飲',
+          highlight: '就在盛食咖哩旁',
+          note: '',
+          cashOnly: false,
+          query: '大茗本位製茶堂 勤美模範店 台中市西區模範街23巷23號'
+        },
+
+        // ▼ 行程額外景點與店家（10 處，不重複）
+        {
+          inSavedList: false,
+          name: '逢甲夜市',
+          rating: '',
+          price: '',
+          area: '逢甲／西屯',
+          cat: '夜市／小吃／伴手禮',
+          address: '逢甲商圈',
+          hours: '晚間',
+          what: '夜市美食與商圈逛街',
+          highlight: '12/24 晚間步行前往',
+          note: '',
+          cashOnly: false,
+          query: '逢甲夜市 台中'
+        },
+        {
+          inSavedList: false,
+          name: '宮原眼科',
+          rating: '',
+          price: '',
+          area: '中區',
+          cat: '景點／活動／住宿',
+          address: '400臺中市中區綠川里中山路20號',
+          hours: '每日 10:00–21:00',
+          what: '日出集團復古空間、伴手禮與冰淇淋',
+          highlight: '12/25 上午站點',
+          note: '',
+          cashOnly: false,
+          query: '宮原眼科 400臺中市中區綠川里中山路20號'
+        },
+        {
+          inSavedList: false,
+          name: '審計新村',
+          rating: '',
+          price: '',
+          area: '勤美草悟道／西區',
+          cat: '景點／活動／住宿',
+          address: '勤美審計商圈',
+          hours: '12/25 13:20–14:45',
+          what: '老宿舍文創聚落與假日市集',
+          highlight: '12/25 下午散步站點',
+          note: '',
+          cashOnly: false,
+          query: '審計新村 台中'
+        },
+        {
+          inSavedList: false,
+          name: '勤美誠品綠園道',
+          rating: '',
+          price: '',
+          area: '勤美草悟道／西區',
+          cat: '景點／活動／住宿',
+          address: '勤美草悟道',
+          hours: '17:00–21:30 聲光秀（每 10 分鐘一場）',
+          what: '8 米聖誕主樹「流光之森」與 250 米「光之道」',
+          highlight: '12/25 聖誕必拍主樹',
+          note: '',
+          cashOnly: false,
+          query: '勤美誠品綠園道 台中'
+        },
+        {
+          inSavedList: false,
+          name: 'PARK2 草悟廣場',
+          rating: '',
+          price: '',
+          area: '勤美草悟道／西區',
+          cat: '景點／活動／住宿',
+          address: '西區英才路534號',
+          hours: '週五 09:00–01:00',
+          what: '12/25–12/27 壞聖誕俱樂部市集與下沉式廣場',
+          highlight: '12/25 傍晚聖誕市集',
+          note: '',
+          cashOnly: false,
+          query: 'PARK2 草悟廣場 台中'
+        },
+        {
+          inSavedList: false,
+          name: '臺中國家歌劇院',
+          rating: '',
+          price: '',
+          area: '逢甲／西屯',
+          cat: '景點／活動／住宿',
+          address: '西屯區七期',
+          hours: '12/26 11:35–12:10',
+          what: '七期指標曲線建築與展演空間',
+          highlight: '12/26 上午站點',
+          note: '',
+          cashOnly: false,
+          query: '臺中國家歌劇院'
+        },
+        {
+          inSavedList: false,
+          name: '東海大學（路思義教堂／乳品小棧）',
+          rating: '',
+          price: '',
+          area: '東海／龍井',
+          cat: '景點／活動／住宿',
+          address: '東海大學校區',
+          hours: '12/26 12:25–13:20',
+          what: '校園經典地標建築與乳品小棧鮮乳冰品',
+          highlight: '12/26 中午站點',
+          note: '',
+          cashOnly: false,
+          query: '路思義教堂 東海大學'
+        },
+        {
+          inSavedList: false,
+          name: '東海別墅夜市',
+          rating: '',
+          price: '',
+          area: '東海／龍井',
+          cat: '夜市／小吃／伴手禮',
+          address: '龍井區新興路',
+          hours: '12/26 13:30–14:30',
+          what: '校園旁特色小吃與學生商圈',
+          highlight: '12/26 下午站點',
+          note: '',
+          cashOnly: false,
+          query: '東海別墅夜市'
+        },
+        {
+          inSavedList: false,
+          name: 'MITSUI OUTLET PARK 台中港',
+          rating: '',
+          price: '',
+          area: '清水／沙鹿／海線',
+          cat: '景點／活動／住宿',
+          address: '梧棲區臺灣大道十段168號',
+          hours: '12/26 15:00–17:15',
+          what: '臨海購物中心、摩天輪與雪花秀',
+          highlight: '12/26 海線逛街與雪花秀',
+          note: '',
+          cashOnly: false,
+          query: 'MITSUI OUTLET PARK 台中港'
+        },
+        {
+          inSavedList: false,
+          name: '華得來(清水店)',
+          rating: '',
+          price: '',
+          area: '清水／沙鹿／海線',
+          cat: '手搖／咖啡／酒吧',
+          address: '清水區',
+          hours: '09:30–21:00',
+          what: '海線人氣水果茶飲專賣店',
+          highlight: '12/26 阿財米糕步行可順買',
+          note: '',
+          cashOnly: false,
+          query: '華得來 清水店'
+        }
+      ];
+
+      var AREAS = ['全區', '逢甲／西屯', '東海／龍井', '勤美草悟道／西區', '清水／沙鹿／海線', '中區'];
+
+      // ==================== 純記憶體介面狀態（無 localStorage） ====================
+      var state = {
+        activeTab: 'itinerary',
+        activeDay: 'day1',
+        scheme: 'A',
+        lotId: 'lot1',
+        search: '',
+        area: '全區'
+      };
+
+      // ==================== 純 CSS 飄雪粒子 ====================
+      function initSnow() {
+        var layer = document.getElementById('snow-layer');
+        if (!layer) return;
+        var count = 28;
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < count; i++) {
+          var f = document.createElement('div');
+          f.className = 'snowflake';
+          var size = (Math.random() * 5 + 3).toFixed(1);
+          f.style.width = size + 'px';
+          f.style.height = size + 'px';
+          f.style.left = (Math.random() * 100).toFixed(2) + '%';
+          f.style.animationDuration = (Math.random() * 9 + 9).toFixed(2) + 's';
+          f.style.animationDelay = (Math.random() * 10).toFixed(2) + 's';
+          f.style.setProperty('--drift', Math.round(Math.random() * 56 - 28) + 'px');
+          frag.appendChild(f);
+        }
+        layer.appendChild(frag);
+      }
+
+      // ==================== 渲染：分頁 ====================
+      function renderTabs() {
+        var panels = document.querySelectorAll('.tab-panel');
+        for (var i = 0; i < panels.length; i++) {
+          panels[i].classList.toggle('hidden', panels[i].id !== 'tab-' + state.activeTab);
+        }
+
+        var dBtns = document.querySelectorAll('.desktop-nav-btn');
+        for (var j = 0; j < dBtns.length; j++) {
+          var dActive = dBtns[j].getAttribute('data-value') === state.activeTab;
+          dBtns[j].className = 'desktop-nav-btn py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition '
+            + (dActive ? 'bg-pine text-white shadow-sm' : 'text-muted hover:text-pineDark hover:bg-iceMist');
+        }
+
+        var mBtns = document.querySelectorAll('.mobile-nav-btn');
+        for (var k = 0; k < mBtns.length; k++) {
+          var mActive = mBtns[k].getAttribute('data-value') === state.activeTab;
+          mBtns[k].className = 'mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] transition '
+            + (mActive ? 'bg-pineMist text-pineDark font-bold' : 'text-muted font-semibold');
+        }
+      }
+
+      // ==================== 渲染：每日行程 ====================
+      function renderItinerary() {
+        var dayPills = document.querySelectorAll('.day-pill');
+        for (var i = 0; i < dayPills.length; i++) {
+          var active = dayPills[i].getAttribute('data-value') === state.activeDay;
+          dayPills[i].className = 'day-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold border transition '
+            + (active ? 'bg-pine text-white border-pine shadow-sm' : 'bg-white text-muted border-iceBorder hover:border-iceBlue hover:text-iceBlue');
+        }
+
+        var day = ITINERARY[state.activeDay];
+        var currentLot = SCHEME_B_LOTS.find(function (l) { return l.id === state.lotId; }) || SCHEME_B_LOTS[0];
+
+        document.getElementById('day-banner').innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-2">'
+          + '<div>'
+          + '<h2 class="font-serif text-lg sm:text-xl font-bold text-pineDark">' + escapeHtml(day.title) + '</h2>'
+          + '<p class="text-xs sm:text-sm text-muted mt-1">' + escapeHtml(day.subtitle) + '</p>'
+          + '</div>'
+          + '<span class="shrink-0 px-3 py-1 rounded-full text-xs font-bold bg-iceMist text-iceBlue border border-iceBorder">共 ' + day.stops.length + ' 站</span>'
+          + '</div>';
+
+        var html = day.stops.map(function (s) {
+          var mapBtns = s.maps.map(function (m) {
+            return '<a href="' + escapeHtml(mapsUrl(m.query)) + '" target="_blank" rel="noopener noreferrer" '
+              + 'class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-iceMist text-iceBlue border border-iceBorder hover:bg-iceBlue hover:text-white transition">'
+              + '<span>📍 ' + escapeHtml(m.label) + ' ↗</span></a>';
+          }).join('');
+
+          var schemeHtml = '';
+          if (s.isSchemeSwitch) {
+            var isA = state.scheme === 'A';
+            var lotCards = SCHEME_B_LOTS.map(function (lot, idx) {
+              var sel = lot.id === state.lotId;
+              return '<div class="p-3 rounded-xl border transition '
+                + (sel ? 'bg-pineMist border-pine shadow-sm' : 'bg-white border-iceBorder') + '">'
+                + '<div class="flex items-start justify-between gap-2">'
+                + '<div class="min-w-0">'
+                + '<div class="text-xs font-bold text-ink">' + (idx + 1) + ') ' + escapeHtml(lot.name) + '</div>'
+                + '<div class="text-[11px] text-muted mt-0.5">' + escapeHtml(lot.walk) + '｜' + escapeHtml(lot.fee) + '</div>'
+                + '</div>'
+                + '<button type="button" data-action="pick-lot" data-value="' + escapeHtml(lot.id) + '" '
+                + 'class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition '
+                + (sel ? 'bg-pine text-white border-pine' : 'bg-iceMist text-iceBlue border-iceBorder hover:border-pine hover:text-pine') + '">'
+                + (sel ? '✓ 已選' : '選擇') + '</button>'
+                + '</div>'
+                + '<div class="mt-1.5"><a href="' + escapeHtml(mapsUrl(lot.query)) + '" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-iceBlue hover:underline">📍 地圖 ↗</a></div>'
+                + '</div>';
+            }).join('');
+
+            schemeHtml = '<div class="mt-3 pt-3 border-t border-dashed border-iceBorder">'
+              + '<div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">'
+              + '<span class="text-xs font-bold text-pineDark">前往攪拌寓所（方案 A / B 切換）：</span>'
+              + '<div class="inline-flex bg-iceMist border border-iceBorder rounded-xl p-0.5 gap-1">'
+              + '<button type="button" data-action="set-scheme" data-value="A" class="px-3 py-1 rounded-lg text-xs font-bold transition ' + (isA ? 'bg-pine text-white' : 'text-muted hover:text-pineDark') + '">方案 A（步行）</button>'
+              + '<button type="button" data-action="set-scheme" data-value="B" class="px-3 py-1 rounded-lg text-xs font-bold transition ' + (!isA ? 'bg-iceBlue text-white' : 'text-muted hover:text-iceBlue') + '">方案 B（太冷改移車）</button>'
+              + '</div>'
+              + '</div>'
+              + (isA
+                ? '<div class="p-3 rounded-xl bg-pineMist/70 border border-pine/30 text-xs text-pineDark">🚶 <strong>方案 A（步行）：</strong>約 19 分（1.3 公里）。</div>'
+                : '<div class="p-3 rounded-xl bg-iceSoft border border-iceBorder space-y-2">'
+                  + '<div class="text-xs font-bold text-iceBlue">方案 B（太冷改移車）：18:30–18:35 下 B1–B3 取車｜目前選定：' + escapeHtml(currentLot.name) + '</div>'
+                  + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + lotCards + '</div>'
+                  + '</div>')
+              + '</div>';
+          }
+
+          var returnHtml = '';
+          if (s.isDynamicReturn) {
+            returnHtml = state.scheme === 'A'
+              ? '<div class="mt-3 p-3 rounded-xl bg-pineMist border border-pine/30 text-xs text-pineDark">'
+                + '<strong>動態回程說明（方案 A）：</strong>走回草悟廣場取車 🚶 約 19 分（1.3 公里）→ 🚗 約 19 分（5.3 公里）。</div>'
+              : '<div class="mt-3 p-3 rounded-xl bg-iceMist border border-iceBorder text-xs text-ink">'
+                + '<strong>動態回程說明（方案 B）：</strong>從目前選定的晚餐停車場【<strong>' + escapeHtml(currentLot.name) + '</strong>】直回微行旅 🚗 約 14–18 分。</div>';
+          }
+
+          var transitBar = s.transit
+            ? '<div class="flex items-center gap-2 pl-5 py-0.5 text-xs font-semibold text-iceBlue">'
+              + '<span class="w-0.5 h-4 bg-iceBorder rounded-full inline-block"></span>'
+              + '<span>' + escapeHtml(s.transit) + '</span>'
+              + '</div>'
+            : '';
+
+          return '<article class="bg-white/95 border border-iceBorder rounded-2xl p-4 frost-shadow">'
+            + '<div class="flex items-start gap-3">'
+            + '<div class="flex flex-col items-center shrink-0 gap-1">'
+            + '<span class="w-8 h-8 rounded-full bg-pine text-white text-xs font-bold flex items-center justify-center">' + s.num + '</span>'
+            + '<span class="px-2 py-0.5 rounded-md bg-iceMist text-iceBlue text-[11px] font-bold whitespace-nowrap">' + escapeHtml(s.time) + '</span>'
+            + '</div>'
+            + '<div class="flex-1 min-w-0">'
+            + '<div class="flex flex-wrap items-center gap-1.5">'
+            + '<span class="text-sm" aria-hidden="true">' + s.icon + '</span>'
+            + '<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-pineMist text-pineDark border border-pine/20">' + escapeHtml(s.tag) + '</span>'
+            + '</div>'
+            + '<h3 class="font-serif text-base sm:text-lg font-bold text-ink mt-1">' + escapeHtml(s.title) + '</h3>'
+            + '<p class="text-xs text-muted mt-0.5">' + escapeHtml(s.meta) + '</p>'
+            + '</div>'
+            + '</div>'
+            + '<p class="text-xs sm:text-sm text-ink/90 bg-iceSoft border border-iceBorder/80 rounded-xl px-3 py-2 mt-3">' + escapeHtml(s.note) + '</p>'
+            + schemeHtml
+            + returnHtml
+            + '<div class="mt-3 relative aspect-[16/9] max-h-60 rounded-xl overflow-hidden bg-iceMist border border-iceBorder">'
+            + '<img src="./images/' + escapeHtml(s.slug) + '.jpg" alt="' + escapeHtml(s.title) + '" loading="lazy" '
+            + 'data-stop-img="1" data-action="open-lightbox" data-img-src="./images/' + escapeHtml(s.slug) + '.jpg" data-img-title="' + escapeHtml(s.title) + '" '
+            + 'class="w-full h-full object-cover cursor-zoom-in transition hover:scale-[1.02]" />'
+            + '<div class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-gradient-to-br from-iceSoft via-white to-iceMist border-2 border-dashed border-iceSky rounded-xl">'
+            + '<span class="text-2xl" aria-hidden="true">🎄</span>'
+            + '<span class="text-xs font-bold text-iceBlue mt-1.5">放置示意圖</span>'
+            + '</div>'
+            + '</div>'
+            + '<div class="flex flex-wrap gap-2 mt-3">' + mapBtns + '</div>'
+            + '</article>'
+            + transitBar;
+        }).join('');
+
+        var container = document.getElementById('timeline-container');
+        container.innerHTML = html;
+
+        // 圖片載入失敗時優雅降級為淺藍虛線聖誕預留框
+        var imgs = container.querySelectorAll('img[data-stop-img="1"]');
+        for (var j = 0; j < imgs.length; j++) {
+          (function (img) {
+            img.addEventListener('error', function () {
+              img.classList.add('hidden');
+              if (img.nextElementSibling) {
+                img.nextElementSibling.classList.remove('hidden');
+              }
+            }, { once: true });
+          })(imgs[j]);
+        }
+      }
+
+      // ==================== 渲染：美食＆景點（37 處） ====================
+      function renderPlaces() {
+        var areaHtml = AREAS.map(function (area) {
+          var count = area === '全區' ? PLACES.length : PLACES.filter(function (p) { return p.area === area; }).length;
+          var active = state.area === area;
+          return '<button type="button" data-action="set-area" data-value="' + escapeHtml(area) + '" '
+            + 'class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition '
+            + (active ? 'bg-iceBlue text-white border-iceBlue shadow-sm' : 'bg-white text-muted border-iceBorder hover:text-iceBlue') + '">'
+            + escapeHtml(area) + ' (' + count + ')</button>';
+        }).join('');
+        document.getElementById('area-pills').innerHTML = areaHtml;
+
+        var kw = state.search.trim().toLowerCase();
+        var filtered = PLACES.filter(function (p) {
+          var okArea = state.area === '全區' || p.area === state.area;
+          var okKw = !kw
+            || p.name.toLowerCase().indexOf(kw) !== -1
+            || p.area.toLowerCase().indexOf(kw) !== -1
+            || p.address.toLowerCase().indexOf(kw) !== -1
+            || p.what.toLowerCase().indexOf(kw) !== -1
+            || p.highlight.toLowerCase().indexOf(kw) !== -1
+            || p.cat.toLowerCase().indexOf(kw) !== -1
+            || p.note.toLowerCase().indexOf(kw) !== -1;
+          return okArea && okKw;
+        });
+
+        document.getElementById('places-count-badge').textContent = '顯示 ' + filtered.length + ' / ' + PLACES.length + ' 處';
+        document.getElementById('search-clear-btn').classList.toggle('hidden', !kw);
+
+        var grid = document.getElementById('places-grid');
+        if (filtered.length === 0) {
+          grid.innerHTML =
+            '<div class="md:col-span-2 bg-white/95 border border-dashed border-iceBorder rounded-2xl p-8 text-center">'
+            + '<div class="text-3xl mb-2">⛄</div>'
+            + '<p class="font-serif text-base font-bold text-pineDark">找不到符合條件的地點</p>'
+            + '<p class="text-xs text-muted mt-1 mb-4">試試清除關鍵字或重設篩選條件。</p>'
+            + '<button type="button" data-action="reset-filters" class="px-4 py-2 rounded-full text-xs font-bold bg-pine text-white hover:bg-pineDark transition">重設篩選</button>'
+            + '</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (p) {
+          var metaLine = [];
+          if (p.rating) metaLine.push('★ ' + p.rating);
+          if (p.price) metaLine.push(p.price);
+
+          return '<article class="bg-white/95 border ' + (p.inSavedList ? 'border-iceSky' : 'border-iceBorder') + ' rounded-2xl p-4 frost-shadow flex flex-col justify-between gap-3">'
+            + '<div>'
+            + '<div class="flex flex-wrap items-center gap-1.5">'
+            + (p.inSavedList ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-starGold/20 text-[#8A6100] border border-starGold/40">⭐ 我的地盤讚讚</span>' : '')
+            + '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-pineMist text-pineDark">' + escapeHtml(p.area) + '</span>'
+            + '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-iceMist text-iceBlue">' + escapeHtml(p.cat) + '</span>'
+            + (p.cashOnly ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-berryMist text-berry border border-berry/30">💵 僅收現金</span>' : '')
+            + '</div>'
+            + '<h3 class="font-serif text-base sm:text-lg font-bold text-pineDark mt-2 leading-snug">' + escapeHtml(p.name) + '</h3>'
+            + (metaLine.length ? '<div class="text-xs font-semibold text-[#8A6100] mt-1">' + escapeHtml(metaLine.join(' · ')) + '</div>' : '')
+            + '<div class="text-xs text-muted mt-1">📍 ' + escapeHtml(p.address) + '</div>'
+            + '<div class="mt-2.5 bg-iceSoft border border-iceBorder/80 rounded-xl px-3 py-2 text-xs leading-relaxed space-y-1">'
+            + '<p class="text-ink"><span class="font-bold text-pine">在吃／看什麼：</span>' + escapeHtml(p.what) + '</p>'
+            + '<p class="text-muted"><span class="font-bold text-iceBlue">特色亮點：</span>' + escapeHtml(p.highlight) + '</p>'
+            + (p.note ? '<p class="text-berry font-semibold">備註：' + escapeHtml(p.note) + '</p>' : '')
+            + '</div>'
+            + '</div>'
+            + '<div class="pt-2.5 border-t border-iceBorder/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">'
+            + '<span>🕒 ' + escapeHtml(p.hours) + '</span>'
+            + '<a href="' + escapeHtml(mapsUrl(p.query)) + '" target="_blank" rel="noopener noreferrer" '
+            + 'class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold bg-iceMist text-iceBlue border border-iceBorder hover:bg-iceBlue hover:text-white transition">'
+            + '<span>📍 地圖導航 ↗</span></a>'
+            + '</div>'
+            + '</article>';
+        }).join('');
+      }
+
+      // ==================== 渲染：停車場總覽 ====================
+      function renderParking() {
+        document.getElementById('main-parking-grid').innerHTML = MAIN_PARKING_DEC25.map(function (p) {
+          return '<div class="bg-iceSoft border border-iceBorder rounded-xl p-3.5 flex flex-col justify-between gap-3">'
+            + '<div>'
+            + '<h3 class="text-sm font-bold text-pineDark">' + escapeHtml(p.name) + '</h3>'
+            + '<p class="text-xs text-muted mt-1">📍 ' + escapeHtml(p.address) + '</p>'
+            + '<p class="text-xs text-iceBlue font-semibold mt-1">費率／狀態：' + escapeHtml(p.fee) + '</p>'
+            + '<p class="text-xs text-ink mt-1.5">' + escapeHtml(p.note) + '</p>'
+            + '</div>'
+            + '<a href="' + escapeHtml(mapsUrl(p.query)) + '" target="_blank" rel="noopener noreferrer" '
+            + 'class="self-start inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-iceBlue border border-iceBorder hover:bg-iceBlue hover:text-white transition">'
+            + '<span>📍 地圖導航 ↗</span></a>'
+            + '</div>';
+        }).join('');
+
+        var qBtns = document.querySelectorAll('.scheme-quick-btn');
+        for (var i = 0; i < qBtns.length; i++) {
+          var s = qBtns[i].getAttribute('data-value');
+          var active = s === state.scheme;
+          qBtns[i].className = 'scheme-quick-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition '
+            + (active ? (s === 'A' ? 'bg-pine text-white border-pine' : 'bg-iceBlue text-white border-iceBlue') : 'bg-white text-muted border-iceBorder hover:text-ink');
+        }
+
+        document.getElementById('scheme-b-parking-grid').innerHTML = SCHEME_B_LOTS.map(function (lot, idx) {
+          var sel = state.scheme === 'B' && state.lotId === lot.id;
+          return '<div class="p-4 rounded-xl border transition flex flex-col justify-between gap-3 '
+            + (sel ? 'bg-pineMist border-pine shadow-sm' : 'bg-white border-iceBorder') + '">'
+            + '<div>'
+            + '<div class="flex items-start justify-between gap-2">'
+            + '<h3 class="text-sm font-bold text-ink">' + (idx + 1) + ') ' + escapeHtml(lot.name) + '</h3>'
+            + '<span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-iceMist text-iceBlue border border-iceBorder">' + escapeHtml(lot.walk) + '</span>'
+            + '</div>'
+            + '<p class="text-xs text-ink mt-1.5">' + escapeHtml(lot.fee) + '</p>'
+            + '<p class="text-xs text-muted mt-0.5">📍 ' + escapeHtml(lot.address) + '</p>'
+            + '</div>'
+            + '<div class="pt-2.5 border-t border-iceBorder/80 flex flex-wrap items-center justify-between gap-2">'
+            + '<button type="button" data-action="pick-lot" data-value="' + escapeHtml(lot.id) + '" '
+            + 'class="px-3 py-1.5 rounded-lg text-xs font-bold border transition '
+            + (sel ? 'bg-pine text-white border-pine' : 'bg-iceMist text-iceBlue border-iceBorder hover:border-pine hover:text-pine') + '">'
+            + (sel ? '✓ 目前方案 B 停車點' : '設為目前方案 B 停車點') + '</button>'
+            + '<a href="' + escapeHtml(mapsUrl(lot.query)) + '" target="_blank" rel="noopener noreferrer" '
+            + 'class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-iceBlue border border-iceBorder hover:bg-iceBlue hover:text-white transition">'
+            + '<span>📍 地圖導航 ↗</span></a>'
+            + '</div>'
+            + '</div>';
+        }).join('');
+
+        document.getElementById('other-parking-grid').innerHTML = OTHER_DAYS_PARKING.map(function (p) {
+          return '<div class="bg-iceSoft border border-iceBorder rounded-xl p-3.5 flex flex-col justify-between gap-3">'
+            + '<div>'
+            + '<h3 class="text-sm font-bold text-pineDark">' + escapeHtml(p.name) + '</h3>'
+            + '<p class="text-xs text-muted mt-1">📍 ' + escapeHtml(p.address) + '</p>'
+            + '<p class="text-xs text-iceBlue font-semibold mt-1">備註：' + escapeHtml(p.fee) + '</p>'
+            + '<p class="text-xs text-ink mt-1.5">' + escapeHtml(p.note) + '</p>'
+            + '</div>'
+            + '<a href="' + escapeHtml(mapsUrl(p.query)) + '" target="_blank" rel="noopener noreferrer" '
+            + 'class="self-start inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-iceBlue border border-iceBorder hover:bg-iceBlue hover:text-white transition">'
+            + '<span>📍 地圖導航 ↗</span></a>'
+            + '</div>';
+        }).join('');
+      }
+
+      // ==================== 燈箱控制 ====================
+      function openLightbox(src, title) {
+        var box = document.getElementById('lightbox');
+        var img = document.getElementById('lightbox-img');
+        img.src = src;
+        img.alt = title || '';
+        document.getElementById('lightbox-title').textContent = title || '';
+        box.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        document.getElementById('lightbox').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      // ==================== 初始化與統一事件委派 ====================
+      function initApp() {
+        initSnow();
+        renderTabs();
+        renderItinerary();
+        renderPlaces();
+        renderParking();
+
+        var searchEl = document.getElementById('place-search');
+        if (searchEl) {
+          searchEl.addEventListener('input', function (e) {
+            state.search = e.target.value || '';
+            renderPlaces();
+          });
+        }
+
+        document.addEventListener('click', function (e) {
+          if (e.target.id === 'lightbox') {
+            closeLightbox();
+            return;
+          }
+
+          var btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          var action = btn.getAttribute('data-action');
+          var val = btn.getAttribute('data-value');
+
+          if (action === 'switch-tab') {
+            state.activeTab = val || 'itinerary';
+            renderTabs();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (action === 'select-day') {
+            state.activeDay = val || 'day1';
+            renderItinerary();
+          } else if (action === 'set-scheme') {
+            state.scheme = val === 'B' ? 'B' : 'A';
+            renderItinerary();
+            renderParking();
+          } else if (action === 'pick-lot') {
+            state.lotId = val || 'lot1';
+            state.scheme = 'B';
+            renderItinerary();
+            renderParking();
+          } else if (action === 'set-area') {
+            state.area = val || '全區';
+            renderPlaces();
+          } else if (action === 'clear-search') {
+            state.search = '';
+            if (searchEl) searchEl.value = '';
+            renderPlaces();
+          } else if (action === 'reset-filters') {
+            state.search = '';
+            state.area = '全區';
+            if (searchEl) searchEl.value = '';
+            renderPlaces();
+          } else if (action === 'open-lightbox') {
+            openLightbox(btn.getAttribute('data-img-src'), btn.getAttribute('data-img-title'));
+          } else if (action === 'close-lightbox') {
+            closeLightbox();
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeLightbox();
+        });
+      }
+
+      if (document.readyState !== 'loading') {
+        initApp();
+      } else {
+        document.addEventListener('DOMContentLoaded', initApp);
+      }
+    })();
+  </script>
+</body>
+</html>
